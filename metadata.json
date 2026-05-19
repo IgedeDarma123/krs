@@ -1,0 +1,8 @@
+{
+  "name": "Sistem KRS",
+  "description": "Sistem Kursus Rencana Studi dengan manajemen Dosen, Mahasiswa, Pegawai, dan Kelas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

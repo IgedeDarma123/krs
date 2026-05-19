@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "users": {
+      "title": "Users",
+      "description": "User profile and role management.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["admin", "dosen", "mahasiswa"] },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "dosen": {
+      "title": "Dosen",
+      "description": "Data tenaga pengajar.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Link to users collection" },
+        "nama": { "type": "string" },
+        "nidn": { "type": "string" },
+        "email": { "type": "string" }
+      }
+    },
+    "mahasiswa": {
+      "title": "Mahasiswa",
+      "description": "Data mahasiswa.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "nama": { "type": "string" },
+        "nim": { "type": "string" },
+        "email": { "type": "string" },
+        "dosenId": { "type": "string", "description": "Dosen Pembimbing Akademik" }
+      }
+    },
+    "mataKuliah": {
+      "title": "Mata Kuliah",
+      "description": "Master data mata kuliah.",
+      "type": "object",
+      "properties": {
+        "kode": { "type": "string" },
+        "nama": { "type": "string" },
+        "sks": { "type": "number" }
+      },
+      "required": ["kode", "nama", "sks"]
+    },
+    "jadwal": {
+      "title": "Jadwal Perkuliahan",
+      "description": "Jadwal MK yang diampu dosen.",
+      "type": "object",
+      "properties": {
+        "mkId": { "type": "string" },
+        "dosenId": { "type": "string" },
+        "hari": { "type": "string" },
+        "jam": { "type": "string" },
+        "ruang": { "type": "string" }
+      }
+    },
+    "krs": {
+      "title": "KRS",
+      "description": "Rencana studi mahasiswa.",
+      "type": "object",
+      "properties": {
+        "mahasiswaId": { "type": "string" },
+        "semester": { "type": "string" },
+        "items": { 
+          "type": "array",
+          "items": { "type": "string", "description": "jadwalId" }
+        },
+        "totalSks": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "pending", "approved", "rejected"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "pegawai": {
+      "title": "Pegawai",
+      "description": "Data staf administrasi.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "nama": { "type": "string" },
+        "email": { "type": "string" },
+        "bagian": { "type": "string" }
+      }
+    },
+    "kelas": {
+      "title": "Kelas",
+      "description": "Data ruangan/kelas.",
+      "type": "object",
+      "properties": {
+        "nama": { "type": "string" },
+        "kapasitas": { "type": "number" },
+        "lokasi": { "type": "string" }
+      }
+    },
+    "registrationTokens": {
+      "title": "Registration Tokens",
+      "description": "Tokens for restricted user registration.",
+      "type": "object",
+      "properties": {
+        "token": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "dosen", "mahasiswa"] },
+        "isUsed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["token", "role", "isUsed", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users": { "schema": "users", "description": "Daftar user dan role" },
+    "dosen": { "schema": "dosen", "description": "Daftar dosen" },
+    "mahasiswa": { "schema": "mahasiswa", "description": "Daftar mahasiswa" },
+    "mataKuliah": { "schema": "mataKuliah", "description": "Daftar MK" },
+    "jadwal": { "schema": "jadwal", "description": "Daftar jadwal" },
+    "krs": { "schema": "krs", "description": "Daftar KRS mahasiswa" },
+    "pegawai": { "schema": "pegawai", "description": "Daftar pegawai" },
+    "kelas": { "schema": "kelas", "description": "Daftar kelas" },
+    "registrationTokens": { "schema": "registrationTokens", "description": "Daftar token registrasi" }
+  }
+}
